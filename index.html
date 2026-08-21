@@ -137,6 +137,9 @@
     }
     .icon-btn:hover { background: var(--surface-2); border-color: var(--accent); }
     .icon-btn:active { transform: scale(.94); }
+    .icon-btn[disabled] { opacity: .55; cursor: progress; }
+    .icon-btn.busy svg { animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .25; } }
     .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ---------- HERO ---------- */
@@ -460,8 +463,8 @@
         </nav>
 
         <div class="controls">
-            <button class="icon-btn" id="printBtn" aria-label="Imprimir / Guardar em PDF" title="PDF">
-                <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            <button class="icon-btn" id="pdfBtn" aria-label="Descarregar CV em PDF" title="PDF">
+                <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
             </button>
             <button class="icon-btn" id="langToggle" aria-label="Mudar idioma">EN</button>
             <button class="icon-btn" id="themeToggle" aria-label="Mudar tema">
@@ -548,14 +551,16 @@ const translations = {
     en: {
         htmlLang: "en",
         subtitle: "Senior Software Engineer",
-        tagline: "20+ years building enterprise systems — from smart water & energy platforms to large-scale retail operations. .NET, React, PostgreSQL, Docker and applied AI/ML.",
+        tagline: "20+ years building enterprise systems — from smart water & energy platforms to large-scale retail operations.",
         stats: [
             { value: "20+", label: "Years of experience" },
             { value: ".NET 1.1 → 8", label: "Full platform journey" },
             { value: "4", label: "Sectors: Utilities, Retail, Banking, Telecom" }
         ],
         nav: { about: "About", skills: "Skills", experience: "Experience", education: "Education" },
-        printLabel: "Print / Save as PDF",
+        pdfLabel: "Download CV as PDF",
+        pdfFile: "CV_JoaoFernandes_EN_WEB.pdf",
+        pdfError: "Could not generate the PDF. Opening the print dialog instead.",
         expandAll: "Expand all",
         collapseAll: "Collapse all",
         aboutTitle: "Professional Summary",
@@ -653,14 +658,16 @@ const translations = {
     pt: {
         htmlLang: "pt",
         subtitle: "Engenheiro de Software Sénior",
-        tagline: "20+ anos a construir sistemas empresariais — de plataformas inteligentes de água e energia a operações de retalho em larga escala. .NET, React, PostgreSQL, Docker e IA/ML aplicada.",
+        tagline: "20+ anos a construir sistemas empresariais — de plataformas inteligentes de água e energia a operações de retalho em larga escala.",
         stats: [
             { value: "20+", label: "Anos de experiência" },
             { value: ".NET 1.1 → 8", label: "Todo o percurso da plataforma" },
             { value: "4", label: "Setores: Utilities, Retalho, Banca, Telecom" }
         ],
         nav: { about: "Sobre", skills: "Competências", experience: "Experiência", education: "Educação" },
-        printLabel: "Imprimir / Guardar em PDF",
+        pdfLabel: "Descarregar CV em PDF",
+        pdfFile: "CV_JoaoFernandes_PT_WEB.pdf",
+        pdfError: "Não foi possível gerar o PDF. A abrir a janela de impressão.",
         expandAll: "Expandir tudo",
         collapseAll: "Colapsar tudo",
         aboutTitle: "Resumo Profissional",
@@ -769,8 +776,8 @@ function setLanguage(lang) {
 
     $('header-role').textContent = d.subtitle;
     $('header-tagline').textContent = d.tagline;
-    $('printBtn').title = d.printLabel;
-    $('printBtn').setAttribute('aria-label', d.printLabel);
+    $('pdfBtn').title = d.pdfLabel;
+    $('pdfBtn').setAttribute('aria-label', d.pdfLabel);
 
     $('stats').innerHTML = d.stats.map(s =>
         `<div class="stat"><b>${s.value}</b><span>${s.label}</span></div>`).join('');
@@ -883,7 +890,246 @@ $('langToggle').addEventListener('click', () => {
     setLanguage((localStorage.getItem('language') || 'pt') === 'pt' ? 'en' : 'pt');
 });
 
-$('printBtn').addEventListener('click', () => window.print());
+/* =====================================================================
+   PDF: gerado a partir dos mesmos dados que alimentam a pagina,
+   por isso acompanha sempre o idioma activo e qualquer alteracao ao conteudo.
+   ===================================================================== */
+const PDF_SOURCES = [
+    { url: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js', integrity: 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3' },
+    { url: 'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js', integrity: 'sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk' }
+];
+
+function fetchScript({ url, integrity }) {
+    return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = url;
+        s.integrity = integrity;
+        s.crossOrigin = 'anonymous';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('falhou ' + url));
+        document.head.appendChild(s);
+    });
+}
+
+let pdfLibPromise = null;
+function loadPdfLib() {
+    if (window.jspdf) return Promise.resolve();
+    if (!pdfLibPromise) {
+        pdfLibPromise = PDF_SOURCES.reduce(
+            (chain, src) => chain.catch(() => fetchScript(src)),
+            Promise.reject()
+        ).catch(err => { pdfLibPromise = null; throw err; });
+    }
+    return pdfLibPromise;
+}
+
+/* As fontes padrao do PDF usam WinAnsi: acentos passam, setas e afins nao. */
+const GLYPH_FALLBACK = { '\u2192': '-', '\u2190': '-', '\u21d2': '=>', '\u2264': '<=', '\u2265': '>=', '\u00a0': ' ' };
+function pdfSafe(text) {
+    return String(text).replace(/[\u0100-\uFFFF\u00a0]/g, ch => {
+        if (GLYPH_FALLBACK[ch]) return GLYPH_FALLBACK[ch];
+        return '\u2013\u2014\u2018\u2019\u201c\u201d\u2026\u2022\u20ac\u2122'.includes(ch) ? ch : '';
+    });
+}
+
+function renderPdf(lang) {
+    const d = translations[lang];
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+
+    const INK = [22, 24, 26], BODY = [43, 46, 49], MUTED = [98, 102, 107];
+    const ACCENT = [168, 69, 44], HAIR = [214, 210, 202];
+
+    const M = { left: 19, right: 19, top: 14, bottom: 14 };
+    const W = 210 - M.left - M.right;
+    const RIGHT = 210 - M.right;
+    const BOTTOM = 297 - M.bottom;
+    const HANG = 6;      // recuo pendente dos pontos
+    const LABEL = 43;    // coluna das etiquetas de competencias
+
+    let y = M.top;
+    const mm = pt => pt * 0.352778;
+    const lineH = (pt, mult = 1.3) => mm(pt) * mult;
+
+    function room(h) {
+        if (y + h > BOTTOM) { doc.addPage(); y = M.top; }
+    }
+    function set(size, style, color) {
+        doc.setFont('helvetica', style);
+        doc.setFontSize(size);
+        doc.setTextColor(color[0], color[1], color[2]);
+    }
+    function write(text, opts = {}) {
+        const { size = 10, style = 'normal', color = BODY, x = M.left, width = W, mult = 1.3, gap = 0, charSpace = 0 } = opts;
+        set(size, style, color);
+        const lines = doc.splitTextToSize(pdfSafe(text), width);
+        const h = lineH(size, mult);
+        lines.forEach(line => {
+            room(h);
+            doc.text(line, x, y + mm(size) * 0.78, charSpace ? { charSpace } : undefined);
+            y += h;
+        });
+        y += gap;
+    }
+    function rule(color, thickness, gapBefore = 1.2, gapAfter = 3) {
+        y += gapBefore;
+        room(thickness + gapAfter);
+        doc.setDrawColor(color[0], color[1], color[2]);
+        doc.setLineWidth(thickness);
+        doc.line(M.left, y, RIGHT, y);
+        y += gapAfter;
+    }
+    /* Sem espacamento entre letras: os leitores automaticos de CV extraem
+       "P R O F E S S I O N A L" quando o tracking e' aplicado no PDF. */
+    function section(title) {
+        room(14);
+        y += 3;
+        write(title.toUpperCase(), { size: 9, style: 'bold', color: INK, mult: 1.1 });
+        rule(HAIR, 0.2, 0.4, 2.3);
+    }
+
+    /* ---------- cabecalho ---------- */
+    write('João Pedro Fernandes', { size: 21, style: 'bold', color: INK, mult: 1.12 });
+    write(d.subtitle.toUpperCase(), { size: 9.5, style: 'bold', color: ACCENT, mult: 1.2, gap: 1.4 });
+    write(d.tagline, { size: 9.5, color: MUTED, mult: 1.32, gap: 1.6 });
+
+    set(9, 'normal', MUTED);
+    const mail = 'joaopfuschini@gmail.com';
+    const site = 'joaopfuschini.github.io';
+    room(lineH(9));
+    const baseline = y + mm(9) * 0.78;
+    let cx = M.left;
+    doc.textWithLink(mail, cx, baseline, { url: 'mailto:' + mail });
+    cx += doc.getTextWidth(mail);
+    doc.setTextColor(HAIR[0], HAIR[1], HAIR[2]);
+    doc.text('  ·  ', cx, baseline);
+    cx += doc.getTextWidth('  ·  ');
+    doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
+    doc.textWithLink('LinkedIn', cx, baseline, { url: 'https://www.linkedin.com/in/jo%C3%A3o-pedro-fernandes-8615401/' });
+    cx += doc.getTextWidth('LinkedIn');
+    doc.setTextColor(HAIR[0], HAIR[1], HAIR[2]);
+    doc.text('  ·  ', cx, baseline);
+    cx += doc.getTextWidth('  ·  ');
+    doc.setTextColor(MUTED[0], MUTED[1], MUTED[2]);
+    doc.textWithLink(site, cx, baseline, { url: 'https://' + site });
+    y += lineH(9);
+    rule(ACCENT, 0.6, 0.8, 3);
+
+    /* ---------- resumo ---------- */
+    section(d.aboutTitle);
+    write(d.aboutContent, { size: 10, mult: 1.34 });
+
+    /* ---------- competencias ---------- */
+    section(d.skillsTitle);
+    d.skillGroups.forEach(g => {
+        set(9.5, 'normal', BODY);
+        const items = doc.splitTextToSize(pdfSafe(g.items.join(', ')), W - LABEL);
+        const h = lineH(9.5, 1.3);
+        room(h * items.length);
+        const top = y;
+        set(9.5, 'bold', INK);
+        doc.text(pdfSafe(g.name), M.left, top + mm(9.5) * 0.78);
+        set(9.5, 'normal', BODY);
+        items.forEach((line, i) => doc.text(line, M.left + LABEL, top + h * i + mm(9.5) * 0.78));
+        y = top + h * items.length + 1.2;
+    });
+
+    /* ---------- experiencia ---------- */
+    section(d.experienceTitle);
+    d.jobs.forEach((job, i) => {
+        if (i) y += 2.8;
+        const hCompany = lineH(11, 1.25);
+        room(hCompany + lineH(9.5) + lineH(10) * 2);
+        set(11, 'bold', INK);
+        const b = y + mm(11) * 0.78;
+        doc.text(pdfSafe(job.company), M.left, b);
+        set(9, 'normal', MUTED);
+        doc.text(pdfSafe(job.date), RIGHT, b, { align: 'right' });
+        y += hCompany;
+        write(job.title, { size: 9.5, color: ACCENT, mult: 1.25, gap: 0.6 });
+        write(job.tags.join('  ·  '), { size: 8.5, color: MUTED, mult: 1.2, gap: 1.4 });
+
+        job.bullets.forEach(raw => {
+            const m = raw.match(/^\s*<strong>(.*?)<\/strong>\s*([\s\S]*)$/);
+            const lead = m ? m[1].replace(/<[^>]+>/g, '').trim().replace(/:$/, '') : '';
+            const rest = (m ? m[2] : raw).replace(/<[^>]+>/g, '').trim();
+            const size = 10, h = lineH(size, 1.28);
+
+            /* o titulo a negrito e o texto seguem na mesma linha: mede-se o
+               negrito para saber onde continuar e depois quebra-se o resto */
+            set(size, 'bold', INK);
+            const leadTxt = lead ? pdfSafe(lead + ': ') : '';
+            const leadW = lead ? doc.getTextWidth(leadTxt) : 0;
+            set(size, 'normal', BODY);
+            const words = pdfSafe(rest).split(' ');
+            const avail = W - HANG;
+            const lines = [];
+            let cur = '', first = true;
+            words.forEach(word => {
+                const limit = first ? avail - leadW : avail;
+                const probe = cur ? cur + ' ' + word : word;
+                if (doc.getTextWidth(probe) > limit && cur) { lines.push(cur); cur = word; first = false; }
+                else { cur = probe; }
+            });
+            if (cur) lines.push(cur);
+
+            room(h);
+            set(size, 'normal', ACCENT);
+            doc.text('\u2013', M.left, y + mm(size) * 0.78);
+            if (lead) {
+                set(size, 'bold', INK);
+                doc.text(leadTxt, M.left + HANG, y + mm(size) * 0.78);
+            }
+            set(size, 'normal', BODY);
+            lines.forEach((line, idx) => {
+                if (idx) room(h);
+                doc.text(line, M.left + HANG + (idx === 0 ? leadW : 0), y + mm(size) * 0.78);
+                if (idx < lines.length - 1) y += h;
+            });
+            y += h + 0.9;
+        });
+    });
+
+    /* ---------- educacao ---------- */
+    section(d.educationTitle);
+    d.education.forEach((e, i) => {
+        if (i) y += 1.6;
+        write(e.title, { size: 10, style: 'bold', color: INK, mult: 1.25 });
+        write(e.institution + '  ·  ' + e.date, { size: 9, color: MUTED, mult: 1.25 });
+    });
+
+    /* ---------- idiomas ---------- */
+    section(d.languagesTitle);
+    const langLine = d.languages.map(l => l.name + ' \u2013 ' + l.level).join('  ·  ');
+    write(langLine, { size: 10, mult: 1.25 });
+
+    doc.setProperties({
+        title: 'Curriculum Vitae \u2013 João Pedro Fernandes',
+        subject: d.subtitle,
+        author: 'João Pedro Fernandes',
+        keywords: d.skillGroups.flatMap(g => g.items).join(', ')
+    });
+
+    return doc;
+}
+
+$('pdfBtn').addEventListener('click', async () => {
+    const btn = $('pdfBtn');
+    const lang = localStorage.getItem('language') || 'pt';
+    btn.disabled = true;
+    btn.classList.add('busy');
+    try {
+        await loadPdfLib();
+        renderPdf(lang).save(translations[lang].pdfFile);
+    } catch (err) {
+        console.error(err);
+        alert(translations[lang].pdfError);
+        window.print();
+    } finally {
+        btn.disabled = false;
+        btn.classList.remove('busy');
+    }
+});
 
 /* ---------- Avatar com fallback ---------- */
 $('avatarImg').addEventListener('error', () => $('avatarWrap').classList.add('fallback'));
