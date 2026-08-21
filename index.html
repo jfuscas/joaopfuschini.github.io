@@ -1,727 +1,944 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-theme="light">
 <head>
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>João Pedro Fernandes | Senior Software Engineer</title> 
-    <style>
-        /* Variáveis para o Light Mode (Padrão) */
-        :root {
-            --primary-color: #002d62;
-            --secondary-color: #c5a85c; /* Dourado suave */
-            --text-main: #334155;
-            --text-light: #64748b;
-            --bg-light: #f8fafc;
-            --bg-sidebar: #ffffff;
-            --white: #ffffff;
-            --card-bg: #ffffff;
-            --card-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            --border-color: #e2e8f0;
-            --tag-bg: #fef9c3; 
-            --tag-text: #713f12;
-            --tag-border: #fef08a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="João Pedro Fernandes — Engenheiro de Software Sénior. .NET, ASP.NET Core, React, PostgreSQL, Docker e integração de IA/ML.">
+<meta name="theme-color" content="#08203f">
+<title>João Pedro Fernandes | Engenheiro de Software Sénior</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2308203f'/><text x='50' y='68' font-size='52' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23c69749' text-anchor='middle'>JF</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #f5f7fa;
+        --surface: #ffffff;
+        --surface-2: #eef2f7;
+        --text: #1a2331;
+        --muted: #5d6b7f;
+        --border: #e2e8f0;
+        --brand: #0b3a6f;
+        --accent: #b8862f;
+        --accent-soft: rgba(184, 134, 47, 0.12);
+        --shadow-sm: 0 1px 2px rgba(16, 32, 56, .06), 0 2px 8px rgba(16, 32, 56, .04);
+        --shadow-md: 0 6px 24px rgba(16, 32, 56, .09);
+        --radius: 14px;
+        --maxw: 1180px;
+        --topbar-h: 60px;
+    }
 
-        /* Variáveis para o Dark Mode (Suave e com contraste equilibrado) */
-        [data-theme="dark"] {
-            --primary-color: #f1f5f9;
-            --secondary-color: #d9b44a; /* Ouro fosco/elegante */
-            --text-main: #cbd5e1; /* Cinza claro confortável */
-            --text-light: #64748b;
-            --bg-light: #0b1322; 
-            --bg-sidebar: #111b2d;
-            --white: #111b2d;
-            --card-bg: #111b2d;
-            --card-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            --border-color: #1e293b;
-            --tag-bg: rgba(217, 180, 74, 0.1); 
-            --tag-text: #d9b44a; 
-            --tag-border: rgba(217, 180, 74, 0.3);
-        }
+    html[data-theme="dark"] {
+        --bg: #080d16;
+        --surface: #101827;
+        --surface-2: #172033;
+        --text: #e7edf7;
+        --muted: #94a3b8;
+        --border: #1f2b3f;
+        --brand: #e7edf7;
+        --accent: #d7b264;
+        --accent-soft: rgba(215, 178, 100, 0.14);
+        --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+        --shadow-md: 0 8px 28px rgba(0,0,0,.45);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-        
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* HEADER */
-        header {
-            position: relative;
-            background: #002d62; 
-            color: #ffffff;
-            padding: 3rem 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 2rem;
-        }
-        
-        .header-main-content {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-        }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 16px); -webkit-text-size-adjust: 100%; }
 
-        .header-controls {
-            position: absolute;
-            top: 25px;
-            right: 25px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 1000;
-        }
+    body {
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 16px;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
 
-        .lang-toggle-btn, .theme-toggle-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 0.8rem;
-        }
-        
-        .theme-toggle-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+    a { color: inherit; }
+    ::selection { background: var(--accent); color: #fff; }
 
-        .header-controls button:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
 
-        .profile-img {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            border: 3px solid var(--secondary-color);
-            object-fit: cover;
-        }
+    /* ---------- PROGRESSO DE LEITURA ---------- */
+    #progress {
+        position: fixed; inset: 0 auto auto 0;
+        height: 3px; width: 100%;
+        transform: scaleX(0); transform-origin: 0 50%;
+        background: linear-gradient(90deg, var(--accent), #e7c987);
+        z-index: 200;
+    }
 
-        .header-info h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.2rem;
-            color: #ffffff;
-        }
+    /* ---------- BARRA SUPERIOR ---------- */
+    .topbar {
+        position: sticky; top: 0; z-index: 100;
+        height: var(--topbar-h);
+        display: flex; align-items: center; gap: 1rem;
+        padding: 0 clamp(1rem, 4vw, 2rem);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        border-bottom: 1px solid transparent;
+        transition: border-color .25s, background .25s;
+    }
+    .topbar.scrolled { border-bottom-color: var(--border); }
 
-        .header-info p {
-            font-size: 1.1rem;
-            color: var(--secondary-color);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
+    .topbar-inner {
+        width: 100%; max-width: var(--maxw); margin: 0 auto;
+        display: flex; align-items: center; gap: 1rem;
+    }
 
-        .contact-links {
-            display: flex;
-            gap: 10px;
-        }
+    .brand-mark {
+        display: flex; align-items: center; gap: .6rem;
+        font-weight: 800; letter-spacing: -.02em; white-space: nowrap;
+        text-decoration: none; font-size: .98rem;
+    }
+    .brand-mark .dot {
+        width: 26px; height: 26px; border-radius: 8px; flex: none;
+        background: linear-gradient(140deg, #0b3a6f, #123f78);
+        color: var(--accent); font-size: .7rem; font-weight: 800;
+        display: grid; place-items: center;
+    }
 
-        .contact-links a {
-            color: #ffffff;
-            text-decoration: none;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.05);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-        }
+    .nav {
+        display: flex; gap: .25rem; margin-left: auto;
+        overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .nav::-webkit-scrollbar { display: none; }
 
-        .contact-links a:hover {
-            background: #ffffff;
-            color: #002d62;
-        }
+    .nav a {
+        text-decoration: none; color: var(--muted);
+        font-size: .85rem; font-weight: 600; white-space: nowrap;
+        padding: .5rem .8rem; border-radius: 999px;
+        transition: color .2s, background .2s;
+    }
+    .nav a:hover { color: var(--text); background: var(--surface-2); }
+    .nav a.active { color: var(--accent); background: var(--accent-soft); }
 
-        /* LAYOUT DE DUAS COLUNAS */
-        .main-layout {
-            max-width: 1300px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 2.5rem;
-            padding: 2rem;
-        }
+    .controls { display: flex; align-items: center; gap: .4rem; flex: none; }
 
-        /* COLUNA ESQUERDA (SIDEBAR) */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
+    .icon-btn {
+        width: 38px; height: 38px; flex: none;
+        display: grid; place-items: center;
+        border-radius: 10px; cursor: pointer;
+        background: var(--surface); color: var(--text);
+        border: 1px solid var(--border);
+        font-weight: 700; font-size: .78rem;
+        font-family: inherit;
+        transition: transform .15s, background .2s, border-color .2s;
+    }
+    .icon-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .icon-btn:active { transform: scale(.94); }
+    .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        .sidebar-section h2 {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--secondary-color);
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.5rem;
-        }
+    /* ---------- HERO ---------- */
+    .hero {
+        position: relative; overflow: hidden;
+        background: linear-gradient(150deg, #08203f 0%, #0b3a6f 55%, #0a2e58 100%);
+        color: #fff;
+        padding: clamp(2.2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem) clamp(2.5rem, 7vw, 4rem);
+    }
+    .hero::before, .hero::after {
+        content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .hero::before {
+        width: 420px; height: 420px; top: -170px; right: -120px;
+        background: radial-gradient(circle, rgba(198,151,73,.30), transparent 65%);
+    }
+    .hero::after {
+        width: 460px; height: 460px; bottom: -260px; left: -160px;
+        background: radial-gradient(circle, rgba(90,150,240,.22), transparent 65%);
+    }
 
-        .sidebar-section p {
-            font-size: 0.95rem;
-            color: var(--text-main);
-            text-align: justify;
-        }
+    .hero-inner {
+        position: relative; z-index: 1;
+        max-width: var(--maxw); margin: 0 auto;
+        display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 3vw, 2.2rem);
+        align-items: center;
+    }
 
-        .skills-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.6rem;
-        }
+    .avatar-wrap { position: relative; flex: none; }
+    .avatar, .avatar-fallback {
+        width: clamp(92px, 20vw, 134px); height: clamp(92px, 20vw, 134px);
+        border-radius: 26px; object-fit: cover; display: block;
+        border: 2px solid rgba(198,151,73,.55);
+        box-shadow: 0 12px 34px rgba(0,0,0,.35);
+    }
+    .avatar-fallback {
+        display: none; place-items: center;
+        background: linear-gradient(140deg, #123f78, #0a2b53);
+        color: var(--accent); font-weight: 800; font-size: clamp(2rem, 6vw, 2.8rem);
+        letter-spacing: .02em;
+    }
+    .avatar-wrap.fallback .avatar { display: none; }
+    .avatar-wrap.fallback .avatar-fallback { display: grid; }
 
-        .skill-tag-item {
-            background: var(--bg-sidebar);
-            border: 1px solid var(--border-color);
-            padding: 0.6rem 1rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            box-shadow: var(--card-shadow);
-        }
+    .hero h1 {
+        font-size: clamp(1.7rem, 6.2vw, 3rem);
+        line-height: 1.1; font-weight: 800; letter-spacing: -.03em;
+        margin-bottom: .35rem;
+    }
+    .hero .role {
+        font-size: clamp(.85rem, 2.6vw, 1.05rem);
+        color: var(--accent); font-weight: 700;
+        letter-spacing: .08em; text-transform: uppercase;
+    }
+    .hero .tagline {
+        margin-top: .8rem; max-width: 62ch;
+        color: #c8d5e6; font-size: clamp(.9rem, 2.4vw, 1.02rem);
+    }
 
-        /* Estilos Limpos para Educação na Sidebar */
-        .edu-sidebar-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
+    .contact-links {
+        display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem;
+    }
+    .contact-links a {
+        display: inline-flex; align-items: center; gap: .5rem;
+        min-height: 42px; padding: .45rem 1rem;
+        border-radius: 999px; text-decoration: none;
+        font-size: .86rem; font-weight: 600;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.20);
+        color: #fff; transition: background .2s, transform .15s, color .2s;
+    }
+    .contact-links a:hover { background: #fff; color: #08203f; transform: translateY(-2px); }
+    .contact-links a.primary { background: var(--accent); border-color: var(--accent); color: #1a1204; }
+    .contact-links a.primary:hover { background: #e0bd77; border-color: #e0bd77; color: #1a1204; }
+    .contact-links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        .edu-sidebar-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.1rem;
-        }
+    .stats {
+        max-width: var(--maxw); margin: clamp(1.6rem, 4vw, 2.4rem) auto 0;
+        position: relative; z-index: 1;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem;
+    }
+    .stat {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.13);
+        border-radius: 12px; padding: .85rem .9rem;
+    }
+    .stat b { display: block; font-size: clamp(1.05rem, 3.4vw, 1.5rem); color: var(--accent); letter-spacing: -.02em; line-height: 1.2; }
+    .stat span { font-size: clamp(.68rem, 2vw, .78rem); color: #b9c8dc; line-height: 1.35; display: block; }
 
-        .edu-sidebar-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-main);
-        }
+    /* ---------- LAYOUT ---------- */
+    .layout {
+        max-width: var(--maxw); margin: 0 auto;
+        padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2rem) 2rem;
+        display: grid; grid-template-columns: 1fr; gap: clamp(1.5rem, 4vw, 2.5rem);
+    }
 
-        .edu-sidebar-institution {
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
+    @media (min-width: 900px) {
+        .layout { grid-template-columns: 330px 1fr; align-items: start; }
+        .sidebar { position: sticky; top: calc(var(--topbar-h) + 1.5rem); }
+    }
 
-        .edu-sidebar-date {
-            font-size: 0.9rem;
-            color: var(--secondary-color);
-            font-weight: 500;
-        }
+    .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+    .content { display: flex; flex-direction: column; gap: clamp(1.5rem, 4vw, 2.5rem); }
 
-        /* COLUNA DIREITA (CONTEÚDO PRINCIPAL) */
-        .main-content {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-        }
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        padding: 1.25rem;
+    }
 
-        .content-section h2 {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--secondary-color);
-            margin-bottom: 1.5rem;
-        }
+    .section-title {
+        display: flex; align-items: center; gap: .6rem;
+        font-size: .76rem; font-weight: 800;
+        text-transform: uppercase; letter-spacing: .12em;
+        color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title::after {
+        content: ''; flex: 1; height: 1px; background: var(--border);
+    }
 
-        /* LINHA DO TEMPO / ACCORDION */
-        .timeline {
-            position: relative;
-            border-left: 2px solid var(--border-color);
-            padding-left: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
+    .about-text { font-size: .93rem; color: var(--muted); }
 
-        .job-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            box-shadow: var(--card-shadow);
-            position: relative;
-        }
+    /* Competências agrupadas */
+    .skill-group + .skill-group { margin-top: 1rem; }
+    .skill-group h3 {
+        font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: .5rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .chip {
+        font-size: .8rem; font-weight: 600;
+        padding: .32rem .7rem; border-radius: 8px;
+        background: var(--surface-2); border: 1px solid var(--border);
+        color: var(--text);
+    }
 
-        .job-card::before {
-            content: '';
-            position: absolute;
-            left: calc(-1.5rem - 6px);
-            top: 24px;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--secondary-color);
-            border: 2px solid var(--bg-light);
-        }
+    /* Educação */
+    .edu-item { padding-left: 1rem; border-left: 2px solid var(--border); }
+    .edu-item + .edu-item { margin-top: 1rem; }
+    .edu-item .t { font-weight: 700; font-size: .93rem; line-height: 1.4; }
+    .edu-item .i { font-size: .85rem; color: var(--muted); }
+    .edu-item .d { font-size: .78rem; color: var(--accent); font-weight: 700; letter-spacing: .04em; }
 
-        .job-header {
-            padding: 1.2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            cursor: pointer;
-        }
+    /* Idiomas */
+    .lang-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .9rem; }
+    .lang-row + .lang-row { margin-top: .75rem; }
+    .lang-row .lvl { font-size: .78rem; color: var(--muted); font-weight: 600; }
+    .bar { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: .3rem; }
+    .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #e0c68c); }
 
-        .job-title-area .title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
+    /* ---------- EXPERIÊNCIA ---------- */
+    .exp-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .exp-head .section-title { margin-bottom: 0; flex: 1; min-width: 180px; }
+    .ghost-btn {
+        font-family: inherit; font-size: .78rem; font-weight: 700;
+        padding: .5rem .9rem; min-height: 38px;
+        border-radius: 999px; cursor: pointer;
+        background: transparent; color: var(--muted);
+        border: 1px solid var(--border);
+        transition: color .2s, border-color .2s, background .2s;
+    }
+    .ghost-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
-        .job-title-area .company {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--secondary-color);
-            margin: 0.1rem 0;
-        }
+    .timeline { display: flex; flex-direction: column; gap: .85rem; position: relative; }
 
-        .job-title-area .date {
-            font-size: 0.85rem;
-            color: var(--text-light);
-        }
+    .job {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .job:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: var(--shadow-md); }
+    .job.open { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
 
-        .toggle-arrow {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            transform: rotate(90deg);
-            transition: transform 0.2s;
-            margin-top: 5px;
-        }
+    .job-toggle {
+        width: 100%; text-align: left; cursor: pointer;
+        font-family: inherit; color: inherit;
+        background: none; border: 0;
+        padding: 1.05rem 1.1rem;
+        display: flex; align-items: flex-start; gap: 1rem;
+    }
 
-        .job-body {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            border-top: 1px solid transparent;
-        }
+    .job-meta { flex: 1; min-width: 0; }
+    .job-meta > span { display: block; }
+    .job-meta .title { font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.35; }
+    .job-meta .company { font-size: .9rem; font-weight: 700; color: var(--accent); margin-top: .1rem; }
+    .job-meta .date { font-size: .78rem; color: var(--muted); margin-top: .25rem; }
 
-        .job-card.active .job-body {
-            max-height: 1500px; 
-            border-top: 1px solid var(--border-color);
-        }
+    .caret {
+        flex: none; width: 30px; height: 30px; margin-top: 2px;
+        border-radius: 50%; display: grid; place-items: center;
+        background: var(--surface-2); color: var(--muted);
+        transition: transform .3s cubic-bezier(.4,0,.2,1), background .2s, color .2s;
+    }
+    .caret svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .job.open .caret { transform: rotate(180deg); background: var(--accent-soft); color: var(--accent); }
 
-        .job-card.active .toggle-arrow {
-            transform: rotate(-90deg);
-        }
+    .job-body {
+        display: grid; grid-template-rows: 0fr;
+        transition: grid-template-rows .32s cubic-bezier(.4,0,.2,1);
+    }
+    .job.open .job-body { grid-template-rows: 1fr; }
+    .job-body > div { overflow: hidden; }
 
-        .job-internal-content {
-            padding: 1.2rem;
-        }
+    .job-inner { padding: 0 1.1rem 1.2rem; border-top: 1px solid var(--border); margin-top: .2rem; padding-top: 1rem; }
 
-        .job-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 1rem;
-        }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .9rem; }
+    .tag {
+        font-size: .72rem; font-weight: 700; letter-spacing: .02em;
+        padding: .22rem .6rem; border-radius: 6px;
+        background: var(--accent-soft); color: var(--accent);
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
 
-        .tech-tag {
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            border: 1px solid var(--tag-border);
-            font-size: 0.75rem;
-            padding: 3px 10px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+    .bullets li {
+        position: relative; padding-left: 1.1rem;
+        font-size: .92rem; color: var(--muted);
+    }
+    .bullets li::before {
+        content: ''; position: absolute; left: 0; top: .62em;
+        width: 6px; height: 6px; border-radius: 50%;
+        background: var(--accent); opacity: .65;
+    }
+    .bullets strong { color: var(--text); font-weight: 700; }
 
-        .job-description {
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
+    /* ---------- RODAPÉ / TOPO ---------- */
+    footer {
+        border-top: 1px solid var(--border);
+        text-align: center; padding: 2.5rem 1.5rem 3rem;
+        color: var(--muted); font-size: .82rem;
+    }
 
-        .job-description ul {
-            margin-left: 1.2rem;
-            margin-bottom: 0.8rem;
-        }
+    #toTop {
+        position: fixed; right: 16px; bottom: 16px; z-index: 90;
+        width: 44px; height: 44px; border-radius: 50%;
+        display: grid; place-items: center; cursor: pointer;
+        background: var(--surface); color: var(--text);
+        border: 1px solid var(--border); box-shadow: var(--shadow-md);
+        opacity: 0; visibility: hidden; transform: translateY(10px);
+        transition: opacity .25s, transform .25s, visibility .25s;
+    }
+    #toTop.show { opacity: 1; visibility: visible; transform: none; }
+    #toTop svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-        .job-description li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .job-description strong {
-            color: var(--secondary-color); 
-        }
+    /* ---------- ANIMAÇÕES ---------- */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal.in { opacity: 1; transform: none; }
 
-        footer {
-            text-align: center;
-            padding: 3rem 2rem;
-            color: var(--text-light);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: 2rem;
-        }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        .reveal { opacity: 1; transform: none; }
+    }
 
-        @media (max-width: 850px) {
-            .main-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            .header-main-content {
-                flex-direction: column;
-                text-align: center;
-            }
-            .contact-links {
-                justify-content: center;
-            }
-        }
-    </style>
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 899px) {
+        .nav { display: none; }
+        .hero-inner { grid-template-columns: auto 1fr; gap: 1rem; align-items: center; }
+        .hero-text { grid-column: 1 / -1; }
+        .stats { grid-template-columns: 1fr; }
+        .stat { display: flex; align-items: baseline; gap: .6rem; }
+        .stat b { font-size: 1.05rem; }
+        .contact-links a { flex: 1 1 auto; justify-content: center; }
+    }
+
+    @media (min-width: 560px) and (max-width: 899px) {
+        .stats { grid-template-columns: repeat(3, 1fr); }
+        .stat { display: block; }
+    }
+
+    @media (max-width: 380px) {
+        .card { padding: 1rem; }
+        .job-toggle { padding: .9rem; }
+        .job-inner { padding: 1rem .9rem 1rem; }
+    }
+
+    /* ---------- IMPRESSÃO / PDF ---------- */
+    @media print {
+        @page { margin: 12mm; }
+        .topbar, #toTop, #progress, .ghost-btn, .controls { display: none !important; }
+        body { background: #fff; color: #000; font-size: 11pt; }
+        .hero { background: #fff !important; color: #000; padding: 0 0 1rem; }
+        .hero::before, .hero::after { display: none; }
+        .hero h1 { color: #08203f; }
+        .hero .role, .stat b { color: #8a6420; }
+        .hero .tagline, .stat span { color: #333; }
+        .contact-links a { color: #000; border-color: #999; background: none; }
+        .stat { border-color: #ccc; background: none; }
+        .layout { grid-template-columns: 300px 1fr; padding: 0; gap: 1.2rem; }
+        .card, .job { box-shadow: none; border-color: #ddd; break-inside: avoid; }
+        .job-body { grid-template-rows: 1fr !important; }
+        .caret { display: none; }
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .bullets li, .about-text { color: #222; }
+        a { text-decoration: none; }
+    }
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="header-controls">
-            <button class="lang-toggle-btn" id="langToggle" aria-label="Mudar Idioma">EN</button>
-            <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Theme">
+<div id="progress"></div>
+
+<header class="topbar" id="topbar">
+    <div class="topbar-inner">
+        <a class="brand-mark" href="#top"><span class="dot">JF</span><span>João Pedro Fernandes</span></a>
+
+        <nav class="nav" id="nav">
+            <a href="#sobre" data-nav="about">Sobre</a>
+            <a href="#competencias" data-nav="skills">Competências</a>
+            <a href="#experiencia" data-nav="experience">Experiência</a>
+            <a href="#educacao" data-nav="education">Educação</a>
+        </nav>
+
+        <div class="controls">
+            <button class="icon-btn" id="printBtn" aria-label="Imprimir / Guardar em PDF" title="PDF">
+                <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+            </button>
+            <button class="icon-btn" id="langToggle" aria-label="Mudar idioma">EN</button>
+            <button class="icon-btn" id="themeToggle" aria-label="Mudar tema">
                 <svg id="themeIcon" viewBox="0 0 24 24"></svg>
             </button>
         </div>
+    </div>
+</header>
 
-        <div class="header-main-content">
-            <img src="Gemini_Self_Portred.png" alt="João Pedro Fernandes" class="profile-img" onerror="this.src='https://via.placeholder.com/130'">
-            <div class="header-info">
+<main id="top">
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="avatar-wrap" id="avatarWrap">
+                <img src="Gemini_Self_Portred.png" alt="João Pedro Fernandes" class="avatar" id="avatarImg">
+                <div class="avatar-fallback" aria-hidden="true">JF</div>
+            </div>
+
+            <div class="hero-text">
                 <h1>João Pedro Fernandes</h1>
-                <p id="header-subtitle">Engenheiro de Software Sénior</p>
+                <div class="role" id="header-role">Engenheiro de Software Sénior</div>
+                <p class="tagline" id="header-tagline"></p>
+
                 <div class="contact-links">
-                    <a href="mailto:joaopfuschini@gmail.com" target="_blank" rel="noopener noreferrer">joaopfuschini@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-fernandes-8615401/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a class="primary" href="mailto:joaopfuschini@gmail.com">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+                        joaopfuschini@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/jo%C3%A3o-pedro-fernandes-8615401/" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-11h4v1.5A6 6 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        LinkedIn
+                    </a>
                 </div>
             </div>
         </div>
-    </header>
 
-    <div class="main-layout">
+        <div class="stats" id="stats"></div>
+    </section>
+
+    <div class="layout">
         <aside class="sidebar">
-            <div class="sidebar-section">
-                <h2 id="title-about">Resumo Profissional</h2>
-                <p id="content-about"></p>
-            </div>
+            <section class="card reveal" id="sobre">
+                <h2 class="section-title" id="title-about">Resumo</h2>
+                <p class="about-text" id="content-about"></p>
+            </section>
 
-            <div class="sidebar-section">
-                <h2 id="title-skills">Competências Principais</h2>
-                <div class="skills-list" id="content-skills"></div>
-            </div>
+            <section class="card reveal" id="competencias">
+                <h2 class="section-title" id="title-skills">Competências</h2>
+                <div id="content-skills"></div>
+            </section>
 
-            <div class="sidebar-section">
-                <h2 id="title-education">Educação & Formação</h2>
-                <div class="edu-sidebar-list" id="content-education"></div>
-            </div>
-            
-            <div class="sidebar-section">
-                <h2 id="title-languages">Idiomas</h2>
-                <div class="skills-list" id="content-languages"></div>
-            </div>
+            <section class="card reveal" id="educacao">
+                <h2 class="section-title" id="title-education">Educação</h2>
+                <div id="content-education"></div>
+            </section>
+
+            <section class="card reveal">
+                <h2 class="section-title" id="title-languages">Idiomas</h2>
+                <div id="content-languages"></div>
+            </section>
         </aside>
 
-        <main class="main-content">
-            <section class="content-section">
-                <h2 id="title-experience">Experiência Profissional</h2>
+        <div class="content">
+            <section id="experiencia">
+                <div class="exp-head">
+                    <h2 class="section-title" id="title-experience">Experiência</h2>
+                    <button class="ghost-btn" id="expandAll">Expandir tudo</button>
+                </div>
                 <div class="timeline" id="content-experience"></div>
             </section>
-        </main>
+        </div>
     </div>
+</main>
 
-    <footer>
-        <p>&copy; 2026 João Pedro Fernandes. <span id="text-rights">Todos os Direitos Reservados.</span></p>
-    </footer>
+<footer>
+    <p>&copy; <span id="year"></span> João Pedro Fernandes. <span id="text-rights">Todos os Direitos Reservados.</span></p>
+</footer>
 
-    <script>
-        const translations = {
-            en: {
-                subtitle: "Senior Software Engineer",
-                aboutTitle: "Professional Summary",
-                aboutContent: "Senior Software Engineer with solid experience in the design, development, and evolution of enterprise ecosystems. Specialist in modern architectures and agile methodologies, with a proven ability to translate the needs of multiple business sectors into robust and scalable systems.",
-                skillsTitle: "Core Competencies",
-                skills: ["C# & .NET (1.1 to 8.0)", "ASP.NET Core & React", "SQL Server & PostgreSQL", "Docker", "Linux Environments", "AI/ML Integration", "Agile & DDD", "REST APIs & Microservices"],
-                experienceTitle: "Professional Experience",
-                jobs: [
-                    {
-                        title: "Senior Software Engineer",
-                        company: "AGS / Aquasis",
-                        date: "Sep 2023 – Present",
-                        tags: [".NET 8.0", "PostgreSQL", "Docker", "Linux"],
-                        bullets: [
-                            "Engineered and deployed critical smart water and energy management software within the Aquasis ecosystem, ensuring high availability in Linux environments using .NET 8.0, PostgreSQL, and Docker.",
-                            "<strong>Flowise (Real-Time Network Monitoring):</strong> Engineered data collection modules that integrate live sensor metrics (pressure, flow, temperature). The system processes data by zone, compares it against historical patterns, and generates prioritized alarms, enabling operational teams to rapidly intervene and reduce non-revenue water.",
-                            "<strong>Flowise Corporate (Enterprise Efficiency Management):</strong> Developed features tailored for large water and energy consumers. The platform communicates with telemetry equipment to import data, generate consumption patterns, and automatically pinpoint anomalies such as invisible leaks or excessive usage, significantly reducing operating costs and promoting environmental sustainability.",
-                            "<strong>Meterwise (Smart Meter Management):</strong> Developed automated data processing algorithms that evaluate the entire water meter park. By cross-referencing variables such as age, brand, and consumption profiles, the system identifies measurement anomalies and generates optimized replacement plans, reducing apparent losses and increasing billing accuracy.",
-                            "<strong>Infrawise (Infrastructure Asset Management & AI Predictive Maintenance):</strong> Maintained and optimized this GIS-integrated platform that maps the lifecycle of water and wastewater assets. Integrated AI/ML capabilities utilizing a Random Survival Forest model to predict failure probabilities and generate optimized pipeline replacement plans, supporting data-driven engineering decisions and ensuring operational sustainability."
-                        ]
-                    },
-                    {
-                        title: "Senior Software Engineer",
-                        company: "McDonalds Portugal Systems",
-                        date: "Internal: Mar 2013 – Aug 2023 | Consultant via ParaRede: Jul 2008 – Mar 2013",
-                        tags: ["ASP.NET Core 6.0", "React", "SQL Server", "Power BI"],
-                        bullets: [
-                            "Developed and supported a comprehensive portfolio of medium/small applications aimed at facilitating financial management and operational efficiency for restaurants and corporate offices (using ASP.NET Core 6.0, React).",
-                            "<strong>Recruitment:</strong> Built a dynamic tool to fully configure and control the recruitment lifecycle. Integrated Power BI to deliver key performance indicators (KPIs) to national and international management.",
-                            "<strong>Staff Management (Personnel Management):</strong> Developed an application that enables the comprehensive management of the entire personnel database, including payroll maps, transfer workflows, and related operational data.",
-                            "<strong>Restaurant Schedule & Shift Management:</strong> Developed a scheduling application aligned with labor rules to create, map, and adjust employee shifts based on sales history. Tracks clock-ins/clock-outs, monitors staff handwashing routines, automatically generates absence reports, and creates official scheduling maps for the ACT (Authority for Working Conditions).",
-                            "<strong>Training Management:</strong> Created a module to manage all restaurant training sessions and automatically generate APCER-validated certificates.",
-                            "<strong>Performance Evaluations:</strong> Implemented a system for managers to insert annual evaluation objectives with an approval workflow. Handles objective grading, final scores, and automatically distributes reports to the HR department."
-                        ]
-                    },
-                    {
-                        title: "IT Consultant",
-                        company: "PTSI (Telecommunications)",
-                        date: "May 2008 – Jul 2008",
-                        tags: ["DotNetNuke", "ASP.NET", "SQL Server"],
-                        bullets: ["Developed a high-traffic gaming portal using DotNetNuke, ASP.NET, and SQL Server."]
-                    },
-                    {
-                        title: "IT Consultant",
-                        company: "ParaRede (IT Consulting)",
-                        date: "Mar 2007 – Mar 2013",
-                        tags: ["ASP.NET", "Citibank API", "Crystal Reports"],
-                        bullets: [
-                            "<strong>BPN Bank (Aug 2007 – Mar 2008):</strong> Development of BPN's Overdraft application. The application allows tracking and controlling accounts with an overdraft balance, as well as setting interest rates.",
-                            "<strong>BES Contact Center (Mar 2008 – May 2008):</strong> This project is characterized by a set of several developments aimed at connecting incoming calls received by the operator with the forms to be filled out. Among the various projects carried out, the most prominent was the development of an application for Citibank that enabled multiple banking operations (e.g., statement inquiries, customer information, etc.).",
-                            "<strong>Banif Bank (Mar 2007 – Jul 2007):</strong> Delivered a Web solution for real estate loan management, handling cost associations, invoices, and condominium fee tracking using ASP.NET and Crystal Reports."
-                        ]
-                    },
-                    {
-                        title: "IT Consultant",
-                        company: "ByteCode (IT Consulting)",
-                        date: "Mar 2006 – Mar 2007",
-                        tags: ["Java", "C#", "WebServices"],
-                        bullets: ["<strong>Portugal Telecom:</strong> Provided HP Open View Service Desk integrations via WebServices (Java, C#)."]
-                    },
-                    {
-                        title: "IT Consultant / Programmer",
-                        company: "Fnet - Desenvolvimento de software",
-                        date: "Aug 2005 – Mar 2006",
-                        tags: ["ASP", "VBScript", "MS Access"],
-                        bullets: ["Developed back-office systems and websites for travel agencies using ASP/VBScript and MS Access."]
-                    },
-                    {
-                        title: "Technical Support / Programmer",
-                        company: "Instituto Politécnico Autónomo (IPA)",
-                        date: "Mar 2004 – Jul 2005",
-                        tags: ["Hardware Support", "ASP", "VBScript"],
-                        bullets: ["Delivered IT and hardware support and developed small web applications in ASP/VBScript for the Higher Education institution."]
-                    }
-                ],
-                educationTitle: "Education & Training",
-                education: [
-                    { title: "Developing Web Apps with MVC", institution: "RUMOS, Portugal", date: "2013" },
-                    { title: "Bachelor's Degree in Informatics – IT Systems", institution: "Instituto Politécnico Autónomo (IPA), Portugal", date: "2001 – 2005" }
-                ],
-                languagesTitle: "Languages",
-                languages: ["Portuguese: Native", "English: Proficient (C1)"],
-                rights: "All Rights Reserved."
+<button id="toTop" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<script>
+const translations = {
+    en: {
+        htmlLang: "en",
+        subtitle: "Senior Software Engineer",
+        tagline: "20+ years building enterprise systems — from smart water & energy platforms to large-scale retail operations. .NET, React, PostgreSQL, Docker and applied AI/ML.",
+        stats: [
+            { value: "20+", label: "Years of experience" },
+            { value: ".NET 1.1 → 8", label: "Full platform journey" },
+            { value: "4", label: "Sectors: Utilities, Retail, Banking, Telecom" }
+        ],
+        nav: { about: "About", skills: "Skills", experience: "Experience", education: "Education" },
+        printLabel: "Print / Save as PDF",
+        expandAll: "Expand all",
+        collapseAll: "Collapse all",
+        aboutTitle: "Professional Summary",
+        aboutContent: "Senior Software Engineer with solid experience in the design, development, and evolution of enterprise ecosystems. Specialist in modern architectures and agile methodologies, with a proven ability to translate the needs of multiple business sectors into robust and scalable systems.",
+        skillsTitle: "Core Skills",
+        skillGroups: [
+            { name: "Backend & APIs", items: ["C# & .NET (1.1 → 8.0)", "ASP.NET Core", "REST APIs", "Microservices", "DDD"] },
+            { name: "Frontend", items: ["React", "JavaScript", "HTML & CSS"] },
+            { name: "Data & BI", items: ["SQL Server", "PostgreSQL", "Power BI"] },
+            { name: "Infra & DevOps", items: ["Docker", "Linux environments"] },
+            { name: "AI / ML & Practices", items: ["AI/ML integration", "Random Survival Forest", "Agile"] }
+        ],
+        experienceTitle: "Professional Experience",
+        jobs: [
+            {
+                title: "Senior Software Engineer",
+                company: "AGS / Aquasis",
+                date: "Sep 2023 – Present",
+                tags: [".NET 8.0", "PostgreSQL", "Docker", "Linux", "AI/ML"],
+                bullets: [
+                    "Engineered and deployed critical smart water and energy management software within the Aquasis ecosystem, ensuring high availability in Linux environments using .NET 8.0, PostgreSQL, and Docker.",
+                    "<strong>Flowise (Real-Time Network Monitoring):</strong> Engineered data collection modules that integrate live sensor metrics (pressure, flow, temperature). The system processes data by zone, compares it against historical patterns, and generates prioritized alarms, enabling operational teams to rapidly intervene and reduce non-revenue water.",
+                    "<strong>Flowise Corporate (Enterprise Efficiency Management):</strong> Developed features tailored for large water and energy consumers. The platform communicates with telemetry equipment to import data, generate consumption patterns, and automatically pinpoint anomalies such as invisible leaks or excessive usage, significantly reducing operating costs and promoting environmental sustainability.",
+                    "<strong>Meterwise (Smart Meter Management):</strong> Developed automated data processing algorithms that evaluate the entire water meter park. By cross-referencing variables such as age, brand, and consumption profiles, the system identifies measurement anomalies and generates optimized replacement plans, reducing apparent losses and increasing billing accuracy.",
+                    "<strong>Infrawise (Infrastructure Asset Management & AI Predictive Maintenance):</strong> Maintained and optimized this GIS-integrated platform that maps the lifecycle of water and wastewater assets. Integrated AI/ML capabilities utilizing a Random Survival Forest model to predict failure probabilities and generate optimized pipeline replacement plans, supporting data-driven engineering decisions and ensuring operational sustainability."
+                ]
             },
-            pt: {
-                subtitle: "Engenheiro de Software Sénior",
-                aboutTitle: "Resumo Profissional",
-                aboutContent: "Engenheiro de Software Sénior com sólida experiência no desenho, desenvolvimento e evolução de ecossistemas empresariais. Especialista em arquiteturas modernas e metodologias ágeis, com capacidade comprovada de traduzir as necessidades de múltiplos setores de negócio em sistemas robustos e escaláveis.",
-                skillsTitle: "Competências Principais",
-                skills: ["C# & .NET (1.1 ao 8.0)", "ASP.NET Core & React", "SQL Server & PostgreSQL", "Docker", "Ambientes Linux", "Integração de IA/ML", "Agile & DDD", "REST APIs & Microserviços"],
-                experienceTitle: "Experiência Profissional",
-                jobs: [
-                    {
-                        title: "Engenheiro de Software Sénior",
-                        company: "AGS / Aquasis",
-                        date: "Set 2023 – Presente",
-                        tags: [".NET 8.0", "PostgreSQL", "Docker", "Linux"],
-                        bullets: [
-                            "Desenvolvimento e implementação de software crítico de gestão inteligente de água e energia no ecossistema Aquasis, garantindo alta disponibilidade em ambientes Linux utilizando .NET 8.0, PostgreSQL e Docker.",
-                            "<strong>Flowise (Monitorização de Rede em Tempo Real):</strong> Engenharia de módulos de recolha de dados que integram métricas de sensores em direto (pressão, caudal, temperatura). O sistema processa os dados por zona, compara-os com padrões históricos e gera alarmes priorizados, permitindo que as equipas operacionais intervenham rapidamente e reduzam a água não faturada.",
-                            "<strong>Flowise Corporate (Gestão de Eficiência Empresarial):</strong> Desenvolvimento de funcionalidades adaptadas para grandes consumidores de água e energia. A plataforma comunica com equipamentos de telemetria para importar dados, gerar padrões de consumo e identificar automaticamente anomalias como fugas invisíveis ou utilização excessiva, reduzindo significativamente os custos operacionais e promovendo a sustentabilidade ambiental.",
-                            "<strong>Meterwise (Gestão de Contadores Inteligentes):</strong> Desenvolvimento de algoritmos automatizados de processamento de dados que avaliam todo o parque de contadores de água. Ao cruzar variáveis como idade, marca e perfis de consumo, o sistema identifica anomalias de medição e gera planos de substituição otimizados, reduzindo as perdas aparentes e aumentando a precisão da faturação.",
-                            "<strong>Infrawise (Gestão de Ativos de Infraestrutura e Manutenção Preditiva por IA):</strong> Manutenção e otimização desta plataforma integrada com GIS que mapeia o ciclo de vida dos ativos de água e águas residuais. Integração de capacidades de IA/ML utilizando um modelo Random Survival Forest para prever probabilidades de falha e gerar planos otimizados de substituição de condutas, apoiando decisões de engenharia baseadas em dados e garantindo a sustentabilidade operacional."
-                        ]
-                    },
-                    {
-                        title: "Engenheiro de Software Sénior",
-                        company: "McDonalds Portugal Systems",
-                        date: "Interno: Set 2013 – Ago 2023 | Consultor via ParaRede: Jul 2008 – Mar 2013",
-                        tags: ["ASP.NET Core 6.0", "React", "SQL Server", "Power BI"],
-                        bullets: [
-                            "Desenvolvimento e suporte de um portfólio abrangente de médias e pequenas aplicações destinadas a facilitar a gestão financeira e a eficiência operacional de restaurantes e escritórios corporativos (utilizando ASP.NET Core 6.0, React).",
-                            "<strong>Recrutamento:</strong> Construção de uma ferramenta dinâmica para configurar e controlar totalmente o ciclo de vida do recrutamento. Integração do Power BI para fornecer indicadores-chave de desempenho (KPIs) à gestão nacional e internacional.",
-                            "<strong>Gestão de Pessoal (Staff):</strong> Aplicação que permite efetuar a gestão de toda a base de dados de pessoal, incluindo mapas de salários, workflows de transferências, etc.",
-                            "<strong>Gestão de Horários e Turnos:</strong> Desenvolvimento de uma aplicação onde, mediante as nossas regras laborais, é possível criar e alterar os várias horários de funcionários, gerando no final os mapas para a ACT. Controla as lavagens de mãos e as picagens dos funcionários, cria relatórios de faltas e efetua planos de turno para alocar mais facilmente os funcionários a cada posto, tendo em conta o histórico de vendas.",
-                            "<strong>Gestão de Formação:</strong> Criação de um módulo para gerir todas as sessões de formação dos restaurantes e gerar automaticamente certificados validados pela APCER.",
-                            "<strong>Avaliações de Desempenho:</strong> Implementação de um sistema para os gestores inserirem objetivos anuais de avaliação com um fluxo de aprovação. Trata da classificação de objetivos, pontuações finais e distribui automaticamente relatórios para o departamento de Recursos Humanos."
-                        ]
-                    },
-                    {
-                        title: "Consultor de TI",
-                        company: "PTSI (Telecomunicações)",
-                        date: "Mai 2008 – Jul 2008",
-                        tags: ["DotNetNuke", "ASP.NET", "SQL Server"],
-                        bullets: ["Desenvolvimento do portal dos jogos Lisboa utilizando DotNetNuke, ASP.NET e SQL Server."]
-                    },
-                    {
-                        title: "Consultor de TI",
-                        company: "ParaRede (Consultoria de TI)",
-                        date: "Mar 2007 – Mar 2013",
-                        tags: ["ASP.NET", "Citibank API", "Crystal Reports"],
-                        bullets: [
-                            "<strong>BPN Bank (Ago 2007 – Mar 2008):</strong> Desenvolvimento da aplicação de descobertos do BPN. A aplicação permite controlar as contas com saldo a descoberto, assim como o estabelecimento de taxas de juro.",
-                            "<strong>BES Contact Center (Mar 2008 – Mai 2008):</strong> Este projeto caracteriza-se pelo conjunto de vários desenvolvimentos que visavam fazer a ligação entre as chamadas recebidas pelo operador e os formulários a preencher. Dos vários projetos realizados, o que mais se destacou foi o desenvolvimento de uma aplicação para o Citibank que permitia realizar diversas operações bancárias (por ex. consulta de extratos, informação de clientes, etc.).",
-                            "<strong>Banif Bank (Mar 2007 – Jul 2007):</strong> A aplicação permite ao banco gerir as rendas sobre os imóveis, assim como todo de tipo de custos e proveitos associados aos mesmos; emissão de recibos de pagamento e folhas de condomínio. Permite igualmente, efetuar listagens globais para apresentação de contas à administração utilizando ASP.NET e Crystal Reports."
-                        ]
-                    },
-                    {
-                        title: "Consultor de TI",
-                        company: "ByteCode (Consultoria de TI)",
-                        date: "Mar 2006 – Mar 2007",
-                        tags: ["Java", "C#", "WebServices"],
-                        bullets: ["<strong>Portugal Telecom:</strong> Integrações com o HP Open View Service Desk através de WebServices (Java, C#)."]
-                    },
-                    {
-                        title: "Consultor de TI / Programador",
-                        company: "Fnet - Desenvolvimento de software",
-                        date: "Ago 2005 – Mar 2006",
-                        tags: ["ASP", "VBScript", "MS Access"],
-                        bullets: ["Desenvolvimento de sistemas de back-office e websites para agências de viagens utilizando ASP/VBScript e MS Access."]
-                    },
-                    {
-                        title: "Suporte Técnico / Programador",
-                        company: "Instituto Politécnico Autónomo (IPA)",
-                        date: "Mar 2004 – Jul 2005",
-                        tags: ["Hardware Support", "ASP", "VBScript"],
-                        bullets: ["Prestação de suporte informático e de hardware e desenvolvimento de pequenas aplicações web em ASP/VBScript para a instituição de Ensino Superior."]
-                    }
-                ],
-                educationTitle: "Educação & Formação",
-                education: [
-                    { title: "Developing Web Apps with MVC (Desenvolvimento Web)", institution: "RUMOS, Portugal", date: "2013" },
-                    { title: "Bacharelato / Licenciatura em Informática – Sistemas de Informação", institution: "Instituto Politécnico Autónomo (IPA), Portugal", date: "2001 – 2005" }
-                ],
-                languagesTitle: "Idiomas",
-                languages: ["Português: Nativo", "Inglês: Proficiente (C1)"],
-                rights: "Todos os Direitos Reservados."
+            {
+                title: "Senior Software Engineer",
+                company: "McDonald's Portugal Systems",
+                date: "Internal: Mar 2013 – Aug 2023 | Consultant via ParaRede: Jul 2008 – Mar 2013",
+                tags: ["ASP.NET Core 6.0", "React", "SQL Server", "Power BI"],
+                bullets: [
+                    "Developed and supported a comprehensive portfolio of medium/small applications aimed at facilitating financial management and operational efficiency for restaurants and corporate offices (using ASP.NET Core 6.0, React).",
+                    "<strong>Recruitment:</strong> Built a dynamic tool to fully configure and control the recruitment lifecycle. Integrated Power BI to deliver key performance indicators (KPIs) to national and international management.",
+                    "<strong>Staff Management:</strong> Developed an application that enables the comprehensive management of the entire personnel database, including payroll maps, transfer workflows, and related operational data.",
+                    "<strong>Restaurant Schedule & Shift Management:</strong> Developed a scheduling application aligned with labor rules to create, map, and adjust employee shifts based on sales history. Tracks clock-ins/clock-outs, monitors staff handwashing routines, automatically generates absence reports, and creates official scheduling maps for the ACT (Authority for Working Conditions).",
+                    "<strong>Training Management:</strong> Created a module to manage all restaurant training sessions and automatically generate APCER-validated certificates.",
+                    "<strong>Performance Evaluations:</strong> Implemented a system for managers to insert annual evaluation objectives with an approval workflow. Handles objective grading, final scores, and automatically distributes reports to the HR department."
+                ]
+            },
+            {
+                title: "IT Consultant",
+                company: "PTSI (Telecommunications)",
+                date: "May 2008 – Jul 2008",
+                tags: ["DotNetNuke", "ASP.NET", "SQL Server"],
+                bullets: ["Developed a high-traffic gaming portal using DotNetNuke, ASP.NET, and SQL Server."]
+            },
+            {
+                title: "IT Consultant",
+                company: "ParaRede (IT Consulting)",
+                date: "Mar 2007 – Mar 2013",
+                tags: ["ASP.NET", "Citibank API", "Crystal Reports"],
+                bullets: [
+                    "<strong>BPN Bank (Aug 2007 – Mar 2008):</strong> Development of BPN's Overdraft application. The application allows tracking and controlling accounts with an overdraft balance, as well as setting interest rates.",
+                    "<strong>BES Contact Center (Mar 2008 – May 2008):</strong> A set of developments aimed at connecting incoming calls received by the operator with the forms to be filled out. The most prominent was an application for Citibank that enabled multiple banking operations (e.g., statement inquiries, customer information).",
+                    "<strong>Banif Bank (Mar 2007 – Jul 2007):</strong> Delivered a Web solution for real estate loan management, handling cost associations, invoices, and condominium fee tracking using ASP.NET and Crystal Reports."
+                ]
+            },
+            {
+                title: "IT Consultant",
+                company: "ByteCode (IT Consulting)",
+                date: "Mar 2006 – Mar 2007",
+                tags: ["Java", "C#", "WebServices"],
+                bullets: ["<strong>Portugal Telecom:</strong> Provided HP Open View Service Desk integrations via WebServices (Java, C#)."]
+            },
+            {
+                title: "IT Consultant / Programmer",
+                company: "Fnet — Software Development",
+                date: "Aug 2005 – Mar 2006",
+                tags: ["ASP", "VBScript", "MS Access"],
+                bullets: ["Developed back-office systems and websites for travel agencies using ASP/VBScript and MS Access."]
+            },
+            {
+                title: "Technical Support / Programmer",
+                company: "Instituto Politécnico Autónomo (IPA)",
+                date: "Mar 2004 – Jul 2005",
+                tags: ["Hardware Support", "ASP", "VBScript"],
+                bullets: ["Delivered IT and hardware support and developed small web applications in ASP/VBScript for the Higher Education institution."]
             }
-        };
+        ],
+        educationTitle: "Education & Training",
+        education: [
+            { title: "Developing Web Apps with MVC", institution: "RUMOS, Portugal", date: "2013" },
+            { title: "Bachelor's Degree in Informatics – IT Systems", institution: "Instituto Politécnico Autónomo (IPA), Portugal", date: "2001 – 2005" }
+        ],
+        languagesTitle: "Languages",
+        languages: [
+            { name: "Portuguese", level: "Native", pct: 100 },
+            { name: "English", level: "Proficient (C1)", pct: 85 }
+        ],
+        rights: "All Rights Reserved."
+    },
 
-        const themeToggleBtn = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const langToggleBtn = document.getElementById('langToggle');
+    pt: {
+        htmlLang: "pt",
+        subtitle: "Engenheiro de Software Sénior",
+        tagline: "20+ anos a construir sistemas empresariais — de plataformas inteligentes de água e energia a operações de retalho em larga escala. .NET, React, PostgreSQL, Docker e IA/ML aplicada.",
+        stats: [
+            { value: "20+", label: "Anos de experiência" },
+            { value: ".NET 1.1 → 8", label: "Todo o percurso da plataforma" },
+            { value: "4", label: "Setores: Utilities, Retalho, Banca, Telecom" }
+        ],
+        nav: { about: "Sobre", skills: "Competências", experience: "Experiência", education: "Educação" },
+        printLabel: "Imprimir / Guardar em PDF",
+        expandAll: "Expandir tudo",
+        collapseAll: "Colapsar tudo",
+        aboutTitle: "Resumo Profissional",
+        aboutContent: "Engenheiro de Software Sénior com sólida experiência no desenho, desenvolvimento e evolução de ecossistemas empresariais. Especialista em arquiteturas modernas e metodologias ágeis, com capacidade comprovada de traduzir as necessidades de múltiplos setores de negócio em sistemas robustos e escaláveis.",
+        skillsTitle: "Competências",
+        skillGroups: [
+            { name: "Backend & APIs", items: ["C# & .NET (1.1 → 8.0)", "ASP.NET Core", "REST APIs", "Microserviços", "DDD"] },
+            { name: "Frontend", items: ["React", "JavaScript", "HTML & CSS"] },
+            { name: "Dados & BI", items: ["SQL Server", "PostgreSQL", "Power BI"] },
+            { name: "Infra & DevOps", items: ["Docker", "Ambientes Linux"] },
+            { name: "IA / ML & Práticas", items: ["Integração de IA/ML", "Random Survival Forest", "Agile"] }
+        ],
+        experienceTitle: "Experiência Profissional",
+        jobs: [
+            {
+                title: "Engenheiro de Software Sénior",
+                company: "AGS / Aquasis",
+                date: "Set 2023 – Presente",
+                tags: [".NET 8.0", "PostgreSQL", "Docker", "Linux", "IA/ML"],
+                bullets: [
+                    "Desenvolvimento e implementação de software crítico de gestão inteligente de água e energia no ecossistema Aquasis, garantindo alta disponibilidade em ambientes Linux utilizando .NET 8.0, PostgreSQL e Docker.",
+                    "<strong>Flowise (Monitorização de Rede em Tempo Real):</strong> Engenharia de módulos de recolha de dados que integram métricas de sensores em direto (pressão, caudal, temperatura). O sistema processa os dados por zona, compara-os com padrões históricos e gera alarmes priorizados, permitindo que as equipas operacionais intervenham rapidamente e reduzam a água não faturada.",
+                    "<strong>Flowise Corporate (Gestão de Eficiência Empresarial):</strong> Desenvolvimento de funcionalidades adaptadas para grandes consumidores de água e energia. A plataforma comunica com equipamentos de telemetria para importar dados, gerar padrões de consumo e identificar automaticamente anomalias como fugas invisíveis ou utilização excessiva, reduzindo significativamente os custos operacionais e promovendo a sustentabilidade ambiental.",
+                    "<strong>Meterwise (Gestão de Contadores Inteligentes):</strong> Desenvolvimento de algoritmos automatizados de processamento de dados que avaliam todo o parque de contadores de água. Ao cruzar variáveis como idade, marca e perfis de consumo, o sistema identifica anomalias de medição e gera planos de substituição otimizados, reduzindo as perdas aparentes e aumentando a precisão da faturação.",
+                    "<strong>Infrawise (Gestão de Ativos e Manutenção Preditiva por IA):</strong> Manutenção e otimização desta plataforma integrada com GIS que mapeia o ciclo de vida dos ativos de água e águas residuais. Integração de capacidades de IA/ML utilizando um modelo Random Survival Forest para prever probabilidades de falha e gerar planos otimizados de substituição de condutas, apoiando decisões de engenharia baseadas em dados."
+                ]
+            },
+            {
+                title: "Engenheiro de Software Sénior",
+                company: "McDonald's Portugal Systems",
+                date: "Interno: Mar 2013 – Ago 2023 | Consultor via ParaRede: Jul 2008 – Mar 2013",
+                tags: ["ASP.NET Core 6.0", "React", "SQL Server", "Power BI"],
+                bullets: [
+                    "Desenvolvimento e suporte de um portfólio abrangente de médias e pequenas aplicações destinadas a facilitar a gestão financeira e a eficiência operacional de restaurantes e escritórios corporativos (utilizando ASP.NET Core 6.0, React).",
+                    "<strong>Recrutamento:</strong> Construção de uma ferramenta dinâmica para configurar e controlar totalmente o ciclo de vida do recrutamento. Integração do Power BI para fornecer indicadores-chave de desempenho (KPIs) à gestão nacional e internacional.",
+                    "<strong>Gestão de Pessoal (Staff):</strong> Aplicação que permite efetuar a gestão de toda a base de dados de pessoal, incluindo mapas de salários, workflows de transferências, etc.",
+                    "<strong>Gestão de Horários e Turnos:</strong> Desenvolvimento de uma aplicação onde, mediante as regras laborais, é possível criar e alterar os horários dos funcionários, gerando no final os mapas para a ACT. Controla as lavagens de mãos e as picagens dos funcionários, cria relatórios de faltas e efetua planos de turno para alocar mais facilmente os funcionários a cada posto, tendo em conta o histórico de vendas.",
+                    "<strong>Gestão de Formação:</strong> Criação de um módulo para gerir todas as sessões de formação dos restaurantes e gerar automaticamente certificados validados pela APCER.",
+                    "<strong>Avaliações de Desempenho:</strong> Implementação de um sistema para os gestores inserirem objetivos anuais de avaliação com um fluxo de aprovação. Trata da classificação de objetivos, pontuações finais e distribui automaticamente relatórios para o departamento de Recursos Humanos."
+                ]
+            },
+            {
+                title: "Consultor de TI",
+                company: "PTSI (Telecomunicações)",
+                date: "Mai 2008 – Jul 2008",
+                tags: ["DotNetNuke", "ASP.NET", "SQL Server"],
+                bullets: ["Desenvolvimento do portal dos jogos Lisboa utilizando DotNetNuke, ASP.NET e SQL Server."]
+            },
+            {
+                title: "Consultor de TI",
+                company: "ParaRede (Consultoria de TI)",
+                date: "Mar 2007 – Mar 2013",
+                tags: ["ASP.NET", "Citibank API", "Crystal Reports"],
+                bullets: [
+                    "<strong>BPN (Ago 2007 – Mar 2008):</strong> Desenvolvimento da aplicação de descobertos do BPN. A aplicação permite controlar as contas com saldo a descoberto, assim como o estabelecimento de taxas de juro.",
+                    "<strong>BES Contact Center (Mar 2008 – Mai 2008):</strong> Conjunto de vários desenvolvimentos que visavam fazer a ligação entre as chamadas recebidas pelo operador e os formulários a preencher. Dos vários projetos realizados, destacou-se o desenvolvimento de uma aplicação para o Citibank que permitia realizar diversas operações bancárias (consulta de extratos, informação de clientes, etc.).",
+                    "<strong>Banif (Mar 2007 – Jul 2007):</strong> A aplicação permite ao banco gerir as rendas sobre os imóveis, assim como todo o tipo de custos e proveitos associados aos mesmos; emissão de recibos de pagamento e folhas de condomínio. Permite igualmente efetuar listagens globais para apresentação de contas à administração, utilizando ASP.NET e Crystal Reports."
+                ]
+            },
+            {
+                title: "Consultor de TI",
+                company: "ByteCode (Consultoria de TI)",
+                date: "Mar 2006 – Mar 2007",
+                tags: ["Java", "C#", "WebServices"],
+                bullets: ["<strong>Portugal Telecom:</strong> Integrações com o HP Open View Service Desk através de WebServices (Java, C#)."]
+            },
+            {
+                title: "Consultor de TI / Programador",
+                company: "Fnet — Desenvolvimento de Software",
+                date: "Ago 2005 – Mar 2006",
+                tags: ["ASP", "VBScript", "MS Access"],
+                bullets: ["Desenvolvimento de sistemas de back-office e websites para agências de viagens utilizando ASP/VBScript e MS Access."]
+            },
+            {
+                title: "Suporte Técnico / Programador",
+                company: "Instituto Politécnico Autónomo (IPA)",
+                date: "Mar 2004 – Jul 2005",
+                tags: ["Suporte de Hardware", "ASP", "VBScript"],
+                bullets: ["Prestação de suporte informático e de hardware e desenvolvimento de pequenas aplicações web em ASP/VBScript para a instituição de Ensino Superior."]
+            }
+        ],
+        educationTitle: "Educação & Formação",
+        education: [
+            { title: "Developing Web Apps with MVC", institution: "RUMOS, Portugal", date: "2013" },
+            { title: "Bacharelato / Licenciatura em Informática – Sistemas de Informação", institution: "Instituto Politécnico Autónomo (IPA), Portugal", date: "2001 – 2005" }
+        ],
+        languagesTitle: "Idiomas",
+        languages: [
+            { name: "Português", level: "Nativo", pct: 100 },
+            { name: "Inglês", level: "Proficiente (C1)", pct: 85 }
+        ],
+        rights: "Todos os Direitos Reservados."
+    }
+};
 
-        // Ícones em formato vetorial SVG limpo
-        const moonPath = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
-        const sunPath = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+const $ = (id) => document.getElementById(id);
+const openState = new Set([0]);
 
-        function updateIcon(theme) {
-            // Se o tema ativo for escuro, o botão mostra o Sol (para indicar que muda para o modo claro ao clicar)
-            themeIcon.innerHTML = (theme === 'dark') ? sunPath : moonPath;
-        }
+/* ---------- Idioma ---------- */
+function setLanguage(lang) {
+    const d = translations[lang];
+    localStorage.setItem('language', lang);
+    document.documentElement.lang = d.htmlLang;
+    $('langToggle').textContent = lang === 'pt' ? 'EN' : 'PT';
+    $('langToggle').setAttribute('aria-label', lang === 'pt' ? 'Switch to English' : 'Mudar para Português');
 
-        function setLanguage(lang) {
-            localStorage.setItem('language', lang);
-            langToggleBtn.textContent = lang === 'pt' ? 'EN' : 'PT';
+    $('header-role').textContent = d.subtitle;
+    $('header-tagline').textContent = d.tagline;
+    $('printBtn').title = d.printLabel;
+    $('printBtn').setAttribute('aria-label', d.printLabel);
 
-            const data = translations[lang];
+    $('stats').innerHTML = d.stats.map(s =>
+        `<div class="stat"><b>${s.value}</b><span>${s.label}</span></div>`).join('');
 
-            document.getElementById('header-subtitle').textContent = data.subtitle;
-            document.getElementById('title-about').textContent = data.aboutTitle;
-            document.getElementById('content-about').innerHTML = data.aboutContent;
+    document.querySelectorAll('[data-nav]').forEach(a => a.textContent = d.nav[a.dataset.nav]);
 
-            document.getElementById('title-skills').textContent = data.skillsTitle;
-            document.getElementById('content-skills').innerHTML = data.skills.map(s => `<div class="skill-tag-item">• ${s}</div>`).join('');
+    $('title-about').textContent = d.aboutTitle;
+    $('content-about').textContent = d.aboutContent;
 
-            document.getElementById('title-experience').textContent = data.experienceTitle;
-            
-            document.getElementById('content-experience').innerHTML = data.jobs.map((job, index) => `
-                <div class="job-card ${index === 0 ? 'active' : ''}">
-                    <div class="job-header" onclick="toggleJob(this)">
-                        <div class="job-title-area">
-                            <div class="title">${job.title}</div>
-                            <div class="company">${job.company}</div>
-                            <div class="date">${job.date}</div>
-                        </div>
-                        <div class="toggle-arrow">&#x276F;</div>
-                    </div>
-                    <div class="job-body">
-                        <div class="job-internal-content">
-                            <div class="job-tags">
-                                ${job.tags.map(t => `<span class="tech-tag">${t}</span>`).join('')}
-                            </div>
-                            <div class="job-description">
-                                <ul>${job.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-                            </div>
-                        </div>
+    $('title-skills').textContent = d.skillsTitle;
+    $('content-skills').innerHTML = d.skillGroups.map(g => `
+        <div class="skill-group">
+            <h3>${g.name}</h3>
+            <div class="chips">${g.items.map(i => `<span class="chip">${i}</span>`).join('')}</div>
+        </div>`).join('');
+
+    $('title-experience').textContent = d.experienceTitle;
+    renderJobs(d);
+
+    $('title-education').textContent = d.educationTitle;
+    $('content-education').innerHTML = d.education.map(e => `
+        <div class="edu-item">
+            <div class="t">${e.title}</div>
+            <div class="i">${e.institution}</div>
+            <div class="d">${e.date}</div>
+        </div>`).join('');
+
+    $('title-languages').textContent = d.languagesTitle;
+    $('content-languages').innerHTML = d.languages.map(l => `
+        <div>
+            <div class="lang-row"><span>${l.name}</span><span class="lvl">${l.level}</span></div>
+            <div class="bar"><i style="width:${l.pct}%"></i></div>
+        </div>`).join('');
+
+    $('text-rights').textContent = d.rights;
+    syncExpandAllLabel();
+}
+
+function renderJobs(d) {
+    $('content-experience').innerHTML = d.jobs.map((job, i) => `
+        <article class="job reveal ${openState.has(i) ? 'open' : ''}">
+            <button class="job-toggle" aria-expanded="${openState.has(i)}" aria-controls="job-body-${i}" data-index="${i}">
+                <span class="job-meta">
+                    <span class="title">${job.title}</span>
+                    <span class="company">${job.company}</span>
+                    <span class="date">${job.date}</span>
+                </span>
+                <span class="caret" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+            </button>
+            <div class="job-body" id="job-body-${i}">
+                <div>
+                    <div class="job-inner">
+                        <div class="tags">${job.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                        <ul class="bullets">${job.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
                     </div>
                 </div>
-            `).join('');
+            </div>
+        </article>`).join('');
 
-            document.getElementById('title-education').textContent = data.educationTitle;
-            document.getElementById('content-education').innerHTML = data.education.map(ed => `
-                <div class="edu-sidebar-item">
-                    <div class="edu-sidebar-title">${ed.title}</div>
-                    <div class="edu-sidebar-institution">${ed.institution}</div>
-                    <div class="edu-sidebar-date">${ed.date}</div>
-                </div>
-            `).join('');
+    document.querySelectorAll('.job-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.index);
+            const card = btn.closest('.job');
+            const open = card.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open);
+            open ? openState.add(i) : openState.delete(i);
+            syncExpandAllLabel();
+        });
+    });
 
-            document.getElementById('title-languages').textContent = data.languagesTitle;
-            document.getElementById('content-languages').innerHTML = data.languages.map(l => `<div class="skill-tag-item">${l}</div>`).join('');
-            document.getElementById('text-rights').textContent = data.rights;
-        }
+    observeReveals();
+}
 
-        function toggleJob(element) {
-            const card = element.parentElement;
-            card.classList.toggle('active');
-        }
+function syncExpandAllLabel() {
+    const d = translations[localStorage.getItem('language') || 'pt'];
+    const total = document.querySelectorAll('.job').length;
+    $('expandAll').textContent = openState.size === total ? d.collapseAll : d.expandAll;
+}
 
-        // Inicialização do Tema
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        
-        // Chamada explícita para renderizar o ícone correto de imediato
-        updateIcon(currentTheme);
+$('expandAll').addEventListener('click', () => {
+    const cards = document.querySelectorAll('.job');
+    const shouldOpen = openState.size < cards.length;
+    openState.clear();
+    cards.forEach((card, i) => {
+        card.classList.toggle('open', shouldOpen);
+        card.querySelector('.job-toggle').setAttribute('aria-expanded', shouldOpen);
+        if (shouldOpen) openState.add(i);
+    });
+    syncExpandAllLabel();
+});
 
-        // Inicialização do Idioma
-        const currentLang = localStorage.getItem('language') || 'pt'; 
-        setLanguage(currentLang);
+/* ---------- Tema ---------- */
+const moonIcon = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+const sunIcon = `<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>`;
 
-        themeToggleBtn.addEventListener('click', () => {
-            let theme = document.documentElement.getAttribute('data-theme');
-            if (theme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-                updateIcon('light');
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                updateIcon('dark');
+function setTheme(theme, persist = true) {
+    document.documentElement.setAttribute('data-theme', theme);
+    $('themeIcon').innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#080d16' : '#08203f';
+    if (persist) localStorage.setItem('theme', theme);
+}
+
+$('themeToggle').addEventListener('click', () => {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+$('langToggle').addEventListener('click', () => {
+    setLanguage((localStorage.getItem('language') || 'pt') === 'pt' ? 'en' : 'pt');
+});
+
+$('printBtn').addEventListener('click', () => window.print());
+
+/* ---------- Avatar com fallback ---------- */
+$('avatarImg').addEventListener('error', () => $('avatarWrap').classList.add('fallback'));
+if ($('avatarImg').complete && $('avatarImg').naturalWidth === 0) $('avatarWrap').classList.add('fallback');
+
+/* ---------- Scroll: progresso, topbar, voltar ao topo ---------- */
+const progress = $('progress'), topbar = $('topbar'), toTop = $('toTop');
+let ticking = false;
+function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+        topbar.classList.toggle('scrolled', window.scrollY > 8);
+        toTop.classList.toggle('show', window.scrollY > 500);
+        ticking = false;
+    });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---------- Animação de entrada ---------- */
+let revealObserver;
+function observeReveals() {
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+        return;
+    }
+    revealObserver ||= new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
+}
+
+/* ---------- Navegação ativa ---------- */
+function initScrollSpy() {
+    const sections = ['sobre', 'competencias', 'experiencia', 'educacao'].map($).filter(Boolean);
+    const links = new Map([...document.querySelectorAll('.nav a')].map(a => [a.getAttribute('href').slice(1), a]));
+
+    const spy = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                links.forEach(a => a.classList.remove('active'));
+                links.get(e.target.id)?.classList.add('active');
             }
         });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(s => spy.observe(s));
+}
 
-        langToggleBtn.addEventListener('click', () => {
-            let lang = localStorage.getItem('language') || 'pt';
-            setLanguage(lang === 'pt' ? 'en' : 'pt');
-        });
-    </script>
+/* ---------- Arranque ---------- */
+const savedTheme = localStorage.getItem('theme');
+setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), !!savedTheme);
+setLanguage(localStorage.getItem('language') || 'pt');
+$('year').textContent = new Date().getFullYear();
+observeReveals();
+initScrollSpy();
+onScroll();
+</script>
 </body>
 </html>
