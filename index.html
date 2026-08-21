@@ -4,42 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="João Pedro Fernandes — Engenheiro de Software Sénior. .NET, ASP.NET Core, React, PostgreSQL, Docker e integração de IA/ML.">
-<meta name="theme-color" content="#08203f">
+<meta name="theme-color" content="#1b1c1a">
 <title>João Pedro Fernandes | Engenheiro de Software Sénior</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2308203f'/><text x='50' y='68' font-size='52' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23c69749' text-anchor='middle'>JF</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%23a8452c'/><text x='50' y='68' font-size='52' font-family='Segoe UI,sans-serif' font-weight='700' fill='%23fbfaf8' text-anchor='middle'>JF</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
     :root {
-        --bg: #f5f7fa;
-        --surface: #ffffff;
-        --surface-2: #eef2f7;
-        --text: #1a2331;
-        --muted: #5d6b7f;
-        --border: #e2e8f0;
-        --brand: #0b3a6f;
-        --accent: #b8862f;
-        --accent-soft: rgba(184, 134, 47, 0.12);
-        --shadow-sm: 0 1px 2px rgba(16, 32, 56, .06), 0 2px 8px rgba(16, 32, 56, .04);
-        --shadow-md: 0 6px 24px rgba(16, 32, 56, .09);
-        --radius: 14px;
+        --bg: #f2f0ec;
+        --surface: #fbfaf8;
+        --surface-2: #e9e6e0;
+        --text: #16181a;
+        --muted: #62666b;
+        --border: #ddd9d2;
+        --ink: #1b1c1a;
+        --ink-soft: #cfcbc3;
+        --accent: #a8452c;
+        --accent-soft: rgba(168, 69, 44, 0.10);
+        --shadow-sm: 0 1px 2px rgba(24, 22, 18, .05);
+        --shadow-md: 0 4px 18px rgba(24, 22, 18, .10);
+        --radius: 8px;
         --maxw: 1180px;
         --topbar-h: 60px;
     }
 
     html[data-theme="dark"] {
-        --bg: #080d16;
-        --surface: #101827;
-        --surface-2: #172033;
-        --text: #e7edf7;
-        --muted: #94a3b8;
-        --border: #1f2b3f;
-        --brand: #e7edf7;
-        --accent: #d7b264;
-        --accent-soft: rgba(215, 178, 100, 0.14);
+        --bg: #121311;
+        --surface: #1a1b19;
+        --surface-2: #232421;
+        --text: #eae7e1;
+        --muted: #979892;
+        --border: #2c2d2a;
+        --ink: #1a1b19;
+        --ink-soft: #a8a49c;
+        --accent: #d9705a;
+        --accent-soft: rgba(217, 112, 90, 0.13);
         --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
-        --shadow-md: 0 8px 28px rgba(0,0,0,.45);
+        --shadow-md: 0 8px 24px rgba(0,0,0,.45);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -70,7 +72,7 @@
         position: fixed; inset: 0 auto auto 0;
         height: 3px; width: 100%;
         transform: scaleX(0); transform-origin: 0 50%;
-        background: linear-gradient(90deg, var(--accent), #e7c987);
+        background: var(--accent);
         z-index: 200;
     }
 
@@ -99,9 +101,9 @@
         text-decoration: none; font-size: .98rem;
     }
     .brand-mark .dot {
-        width: 26px; height: 26px; border-radius: 8px; flex: none;
-        background: linear-gradient(140deg, #0b3a6f, #123f78);
-        color: var(--accent); font-size: .7rem; font-weight: 800;
+        width: 26px; height: 26px; border-radius: 6px; flex: none;
+        background: var(--accent);
+        color: #fbfaf8; font-size: .7rem; font-weight: 800;
         display: grid; place-items: center;
     }
 
@@ -139,21 +141,18 @@
 
     /* ---------- HERO ---------- */
     .hero {
+        /* Sobre a tinta escura o acento precisa de mais luminosidade */
+        --accent: #dd7f66;
         position: relative; overflow: hidden;
-        background: linear-gradient(150deg, #08203f 0%, #0b3a6f 55%, #0a2e58 100%);
-        color: #fff;
+        background: var(--ink);
+        color: #f6f4f0;
         padding: clamp(2.2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem) clamp(2.5rem, 7vw, 4rem);
+        border-bottom: 3px solid var(--accent);
     }
-    .hero::before, .hero::after {
-        content: ''; position: absolute; border-radius: 50%; pointer-events: none;
-    }
+    /* Textura discreta de linhas, em vez de degradês difusos */
     .hero::before {
-        width: 420px; height: 420px; top: -170px; right: -120px;
-        background: radial-gradient(circle, rgba(198,151,73,.30), transparent 65%);
-    }
-    .hero::after {
-        width: 460px; height: 460px; bottom: -260px; left: -160px;
-        background: radial-gradient(circle, rgba(90,150,240,.22), transparent 65%);
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 44px);
     }
 
     .hero-inner {
@@ -166,13 +165,12 @@
     .avatar-wrap { position: relative; flex: none; }
     .avatar, .avatar-fallback {
         width: clamp(92px, 20vw, 134px); height: clamp(92px, 20vw, 134px);
-        border-radius: 26px; object-fit: cover; display: block;
-        border: 2px solid rgba(198,151,73,.55);
-        box-shadow: 0 12px 34px rgba(0,0,0,.35);
+        border-radius: 10px; object-fit: cover; display: block;
+        border: 1px solid rgba(255,255,255,.16);
     }
     .avatar-fallback {
         display: none; place-items: center;
-        background: linear-gradient(140deg, #123f78, #0a2b53);
+        background: rgba(255,255,255,.06);
         color: var(--accent); font-weight: 800; font-size: clamp(2rem, 6vw, 2.8rem);
         letter-spacing: .02em;
     }
@@ -191,7 +189,7 @@
     }
     .hero .tagline {
         margin-top: .8rem; max-width: 62ch;
-        color: #c8d5e6; font-size: clamp(.9rem, 2.4vw, 1.02rem);
+        color: var(--ink-soft); font-size: clamp(.9rem, 2.4vw, 1.02rem);
     }
 
     .contact-links {
@@ -200,15 +198,15 @@
     .contact-links a {
         display: inline-flex; align-items: center; gap: .5rem;
         min-height: 42px; padding: .45rem 1rem;
-        border-radius: 999px; text-decoration: none;
+        border-radius: 6px; text-decoration: none;
         font-size: .86rem; font-weight: 600;
-        background: rgba(255,255,255,.08);
-        border: 1px solid rgba(255,255,255,.20);
-        color: #fff; transition: background .2s, transform .15s, color .2s;
+        background: transparent;
+        border: 1px solid rgba(255,255,255,.22);
+        color: #f6f4f0; transition: background .2s, color .2s, border-color .2s;
     }
-    .contact-links a:hover { background: #fff; color: #08203f; transform: translateY(-2px); }
-    .contact-links a.primary { background: var(--accent); border-color: var(--accent); color: #1a1204; }
-    .contact-links a.primary:hover { background: #e0bd77; border-color: #e0bd77; color: #1a1204; }
+    .contact-links a:hover { background: #f6f4f0; border-color: #f6f4f0; color: var(--ink); }
+    .contact-links a.primary { background: var(--accent); border-color: var(--accent); color: #1e0f0a; }
+    .contact-links a.primary:hover { background: #f6f4f0; border-color: #f6f4f0; color: var(--ink); }
     .contact-links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     .stats {
@@ -217,12 +215,15 @@
         display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem;
     }
     .stat {
-        background: rgba(255,255,255,.07);
-        border: 1px solid rgba(255,255,255,.13);
-        border-radius: 12px; padding: .85rem .9rem;
+        border-top: 1px solid rgba(255,255,255,.16);
+        padding: .8rem .2rem 0;
     }
-    .stat b { display: block; font-size: clamp(1.05rem, 3.4vw, 1.5rem); color: var(--accent); letter-spacing: -.02em; line-height: 1.2; }
-    .stat span { font-size: clamp(.68rem, 2vw, .78rem); color: #b9c8dc; line-height: 1.35; display: block; }
+    .stat b { display: block; font-size: clamp(1.05rem, 3.4vw, 1.5rem); color: #f6f4f0; letter-spacing: -.02em; line-height: 1.2; }
+    .stat span {
+        font-size: clamp(.66rem, 2vw, .74rem); color: var(--ink-soft);
+        line-height: 1.35; display: block; margin-top: .15rem;
+        text-transform: uppercase; letter-spacing: .07em;
+    }
 
     /* ---------- LAYOUT ---------- */
     .layout {
@@ -268,7 +269,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
     .chip {
         font-size: .8rem; font-weight: 600;
-        padding: .32rem .7rem; border-radius: 8px;
+        padding: .32rem .7rem; border-radius: 4px;
         background: var(--surface-2); border: 1px solid var(--border);
         color: var(--text);
     }
@@ -284,8 +285,8 @@
     .lang-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .9rem; }
     .lang-row + .lang-row { margin-top: .75rem; }
     .lang-row .lvl { font-size: .78rem; color: var(--muted); font-weight: 600; }
-    .bar { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: .3rem; }
-    .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #e0c68c); }
+    .bar { height: 3px; background: var(--surface-2); overflow: hidden; margin-top: .35rem; }
+    .bar i { display: block; height: 100%; background: var(--accent); }
 
     /* ---------- EXPERIÊNCIA ---------- */
     .exp-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
@@ -293,7 +294,7 @@
     .ghost-btn {
         font-family: inherit; font-size: .78rem; font-weight: 700;
         padding: .5rem .9rem; min-height: 38px;
-        border-radius: 999px; cursor: pointer;
+        border-radius: 6px; cursor: pointer;
         background: transparent; color: var(--muted);
         border: 1px solid var(--border);
         transition: color .2s, border-color .2s, background .2s;
@@ -329,7 +330,7 @@
 
     .caret {
         flex: none; width: 30px; height: 30px; margin-top: 2px;
-        border-radius: 50%; display: grid; place-items: center;
+        border-radius: 6px; display: grid; place-items: center;
         background: var(--surface-2); color: var(--muted);
         transition: transform .3s cubic-bezier(.4,0,.2,1), background .2s, color .2s;
     }
@@ -359,9 +360,9 @@
         font-size: .92rem; color: var(--muted);
     }
     .bullets li::before {
-        content: ''; position: absolute; left: 0; top: .62em;
-        width: 6px; height: 6px; border-radius: 50%;
-        background: var(--accent); opacity: .65;
+        content: ''; position: absolute; left: 0; top: .72em;
+        width: 9px; height: 1.5px;
+        background: var(--accent); opacity: .8;
     }
     .bullets strong { color: var(--text); font-weight: 700; }
 
@@ -374,7 +375,7 @@
 
     #toTop {
         position: fixed; right: 16px; bottom: 16px; z-index: 90;
-        width: 44px; height: 44px; border-radius: 50%;
+        width: 44px; height: 44px; border-radius: 8px;
         display: grid; place-items: center; cursor: pointer;
         background: var(--surface); color: var(--text);
         border: 1px solid var(--border); box-shadow: var(--shadow-md);
@@ -421,10 +422,15 @@
         @page { margin: 12mm; }
         .topbar, #toTop, #progress, .ghost-btn, .controls { display: none !important; }
         body { background: #fff; color: #000; font-size: 11pt; }
-        .hero { background: #fff !important; color: #000; padding: 0 0 1rem; }
-        .hero::before, .hero::after { display: none; }
-        .hero h1 { color: #08203f; }
-        .hero .role, .stat b { color: #8a6420; }
+        .hero {
+            --accent: #a8452c;
+            background: #fff !important; color: #000;
+            padding: 0 0 1rem; border-bottom-width: 1px;
+        }
+        .hero::before { display: none; }
+        .hero h1 { color: #16181a; }
+        .hero .role { color: var(--accent); }
+        .hero .stat b { color: #16181a; }
         .hero .tagline, .stat span { color: #333; }
         .contact-links a { color: #000; border-color: #999; background: none; }
         .stat { border-color: #ccc; background: none; }
@@ -865,7 +871,7 @@ const sunIcon = `<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4
 function setTheme(theme, persist = true) {
     document.documentElement.setAttribute('data-theme', theme);
     $('themeIcon').innerHTML = theme === 'dark' ? sunIcon : moonIcon;
-    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#080d16' : '#08203f';
+    document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#121311' : '#1b1c1a';
     if (persist) localStorage.setItem('theme', theme);
 }
 
